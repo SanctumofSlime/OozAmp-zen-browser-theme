@@ -143,8 +143,9 @@ zen-library {
   --zen-little-window-open-shortcut-background: var(--ooz-lcd-bg) !important;
   --zen-little-window-open-shortcut-color: var(--ooz-lcd-text) !important;
 }
-:root[zen-little-window] #zen-main-app-wrapper,
-:root[zen-little-window] #zen-appcontent-navbar-container {
+:root[zen-little-window] :is(#zen-main-app-wrapper, #zen-appcontent-navbar-container) { background: transparent !important; }
+:root[zen-little-window] .zen-browser-generic-background { display: none !important; }
+:root[zen-little-window] {
   background:
     radial-gradient(9% 175% at 41% -11%, rgba(230,255,60,.2), transparent 70%),
     radial-gradient(8% 81% at 12% 16%, rgba(150,230,0,.26), transparent 70%),
