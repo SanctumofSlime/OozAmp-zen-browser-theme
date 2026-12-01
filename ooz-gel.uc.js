@@ -749,7 +749,8 @@
   function every(fn, lo, hi) {
     const next = () => setTimeout(() => {
       try {
-        if (focused() && !reducedMotion() && !pref("mod.oozamp.no_events", false)) {
+        if (focused() && !reducedMotion() && !pref("mod.oozamp.no_events", false) &&
+            !document.documentElement.hasAttribute("zen-little-window")) {   // Little Zen has no sidebar to animate
           fn();
         }
       } catch (e) {
