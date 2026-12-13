@@ -542,6 +542,26 @@ tooltip { background: var(--ooz-popup) !important; color: var(--ooz-text) !impor
 :root:is([ooz-tabs="monitor"], :has(.sine-theme-strings[mod-oozamp-tab_style="monitor"])) #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] .tab-content::before { content: "\00BB"; color: #102400; }
 :root:is([ooz-tabs="monitor"], :has(.sine-theme-strings[mod-oozamp-tab_style="monitor"])) #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] :is(.tab-label, .tab-close-button) { color: #102400 !important; }
 
+/* folders and the New Tab button sit on the monitor too, so their dark gel ink turns to screen green */
+:root:is([ooz-tabs="monitor"], :has(.sine-theme-strings[mod-oozamp-tab_style="monitor"])) #tabbrowser-arrowscrollbox :is(zen-folder, tab-group) .tab-group-label,
+:root:is([ooz-tabs="monitor"], :has(.sine-theme-strings[mod-oozamp-tab_style="monitor"])) #tabbrowser-arrowscrollbox .tab-group-label {
+  font-family: var(--ooz-lcd) !important;
+  font-size: 1.25em !important;
+  letter-spacing: .04em !important;
+  color: #e6ff9a !important;
+}
+:root:is([ooz-tabs="monitor"], :has(.sine-theme-strings[mod-oozamp-tab_style="monitor"])) :is(#tabs-newtab-button, #vertical-tabs-newtab-button),
+:root:is([ooz-tabs="monitor"], :has(.sine-theme-strings[mod-oozamp-tab_style="monitor"])) :is(#tabs-newtab-button, #vertical-tabs-newtab-button) :is(.toolbarbutton-text, .toolbarbutton-icon, label) {
+  color: #e6ff9a !important;
+  fill: #e6ff9a !important;
+  -moz-context-properties: fill !important;
+}
+:root:is([ooz-tabs="monitor"], :has(.sine-theme-strings[mod-oozamp-tab_style="monitor"])) :is(#tabs-newtab-button, #vertical-tabs-newtab-button) .toolbarbutton-text {
+  font-family: var(--ooz-lcd) !important;
+  font-size: 1.25em !important;
+  letter-spacing: .04em !important;
+}
+
 /* ---------- Ribcage column: a bone ridge down the left, each tab a rib growing out of it ---------- */
 /* the goo necks let go: ribs don't stick to each other */
 :root:is([ooz-tabs="ribcage"], :has(.sine-theme-strings[mod-oozamp-tab_style="ribcage"])) #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])::after { display: none !important; }
