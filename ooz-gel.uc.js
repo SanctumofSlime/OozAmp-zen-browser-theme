@@ -42,6 +42,27 @@
     snap: Math.min(400, Math.max(50, parseInt(pref("mod.oozamp.snap_distance", "90"), 10) || 90)),
     skull: String(pref("mod.oozamp.skull_ride", "always")),
   });
+  // ---------------------------------------------------------------- tab style
+  // The "Tab style" setting is a dropdown, which CSS can't read, so mirror it onto
+  // the window: chrome.css draws the Vat monitor or the Ribcage column from it.
+  const TAB_STYLES = ["monitor", "ribcage"];
+  function applyTabStyle() {
+    const v = String(pref("mod.oozamp.tab_style", "goo"));
+    log("tab style:", v);
+    if (TAB_STYLES.includes(v)) {
+      document.documentElement.setAttribute("ooz-tabs", v);
+    } else {
+      document.documentElement.removeAttribute("ooz-tabs");      // Goo, the look the mod always had
+    }
+  }
+  applyTabStyle();
+  try {
+    const tabStyleWatch = { observe: applyTabStyle };
+    Services.prefs.addObserver("mod.oozamp.tab_style", tabStyleWatch);
+    window.addEventListener("unload", () => Services.prefs.removeObserver("mod.oozamp.tab_style", tabStyleWatch), { once: true });
+  } catch (e) {
+    /* can't watch the setting: it still applies on the next start */
+  }
   const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
   // ---------------------------------------------------------------- overlay layer
