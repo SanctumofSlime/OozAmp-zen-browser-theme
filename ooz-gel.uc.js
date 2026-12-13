@@ -48,6 +48,7 @@
   const TAB_STYLES = ["monitor", "ribcage"];
   function applyTabStyle() {
     const v = String(pref("mod.oozamp.tab_style", "goo"));
+    log("tab style:", v);
     if (TAB_STYLES.includes(v)) {
       document.documentElement.setAttribute("ooz-tabs", v);
     } else {
