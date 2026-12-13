@@ -5,6 +5,26 @@
     "id": "ooz-look"
   },
   {
+    "property": "mod.oozamp.tab_style",
+    "label": "Tab style",
+    "type": "dropdown",
+    "defaultValue": "goo",
+    "options": [
+      {
+        "label": "Goo (blobs stuck together)",
+        "value": "goo"
+      },
+      {
+        "label": "Vat monitor",
+        "value": "monitor"
+      },
+      {
+        "label": "Ribcage column",
+        "value": "ribcage"
+      }
+    ]
+  },
+  {
     "property": "mod.oozamp.no_bridges",
     "label": "Unstick the tabs (no goo between them)",
     "type": "checkbox",
