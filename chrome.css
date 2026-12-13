@@ -464,7 +464,7 @@ tooltip { background: var(--ooz-popup) !important; color: var(--ooz-text) !impor
 
 /* ==========================================================================
    Tab styles (setting "Tab style"): Goo is the look above; these two replace it.
-   The script puts the choice on the window as ooz-tabs="monitor" or "ribcage".
+   Read straight from the setting, so they work without the script and switch live.
    ========================================================================== */
 :root {
   /* the skull on the active monitor line */
@@ -494,103 +494,108 @@ tooltip { background: var(--ooz-popup) !important; color: var(--ooz-text) !impor
 }
 
 /* ---------- Vat monitor: the tab list is a dark LCD screen, each tab a line on it ---------- */
-/* no goo necks on a monitor */
-:root[ooz-tabs="monitor"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])::after { display: none !important; }
+@media (-moz-pref("mod.oozamp.tab_style", "monitor")) {
+  /* no goo necks on a monitor */
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])::after { display: none !important; }
 
-/* the monitor: dark glass with scanlines, set into the gel with the wet rim */
-:root[ooz-tabs="monitor"] #tabbrowser-arrowscrollbox {
-  background: var(--ooz-scan), #0c1c00 !important;
-  border-radius: 12px !important;
-  padding: 6px !important;
-  box-shadow: inset 0 0 0 2px #eeff2e, inset 0 0 0 4px rgba(10, 26, 0, .6), inset 0 0 18px rgba(0, 0, 0, .6), 0 0 14px rgba(230, 255, 0, .3) !important;
-}
+  /* the monitor: dark glass with scanlines, set into the gel with the wet rim */
+  #tabbrowser-arrowscrollbox {
+    background: var(--ooz-scan), #0c1c00 !important;
+    border-radius: 12px !important;
+    padding: 6px !important;
+    box-shadow: inset 0 0 0 2px #eeff2e, inset 0 0 0 4px rgba(10, 26, 0, .6), inset 0 0 18px rgba(0, 0, 0, .6), 0 0 14px rgba(230, 255, 0, .3) !important;
+  }
 
-/* each tab is a line of text on it, with a dashed rule under it */
-:root[ooz-tabs="monitor"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) .tab-background {
-  border-radius: 4px !important;
-  box-shadow: none !important;
-  outline: none !important;
-  background: var(--ooz-dash) !important;
-  animation: none !important;
-}
-:root[ooz-tabs="monitor"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) .tab-label {
-  font-family: var(--ooz-lcd) !important;
-  font-size: 1.3em !important;
-  letter-spacing: .04em !important;
-  color: #e6ff9a !important;
-}
-:root[ooz-tabs="monitor"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) .tab-close-button { color: #e6ff9a !important; }
+  /* each tab is a line of text on it, with a dashed rule under it */
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) .tab-background {
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: var(--ooz-dash) !important;
+    animation: none !important;
+  }
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) .tab-label {
+    font-family: var(--ooz-lcd) !important;
+    font-size: 1.3em !important;
+    letter-spacing: .04em !important;
+    color: #e6ff9a !important;
+  }
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) .tab-close-button { color: #e6ff9a !important; }
 
-/* hover: the line lights up and gets a cursor */
-:root[ooz-tabs="monitor"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):hover:not([selected]) .tab-background { background: rgba(204, 255, 0, .12) !important; }
-:root[ooz-tabs="monitor"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) .tab-content::before {
-  content: "";
-  width: 12px;
-  flex: none;
-  font-family: var(--ooz-lcd);
-  font-size: 1.3em;
-  color: #ccff00;
-}
-:root[ooz-tabs="monitor"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):hover:not([selected]) .tab-content::before { content: "\203A"; }
+  /* hover: the line lights up and gets a cursor */
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):hover:not([selected]) .tab-background { background: rgba(204, 255, 0, .12) !important; }
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) .tab-content::before {
+    content: "";
+    width: 12px;
+    flex: none;
+    font-family: var(--ooz-lcd);
+    font-size: 1.3em;
+    color: #ccff00;
+  }
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):hover:not([selected]) .tab-content::before { content: "\203A"; }
 
-/* the active line flips to chartreuse, with » in front and the skull at the end */
-:root[ooz-tabs="monitor"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] .tab-background {
-  background: var(--ooz-skull-img, none) calc(100% - 30px) 50% / 18px no-repeat, #ccff00 !important;
-  box-shadow: 0 0 10px rgba(230, 255, 0, .45) !important;
+  /* the active line flips to chartreuse, with » in front and the skull at the end */
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] .tab-background {
+    background: var(--ooz-skull-img, none) calc(100% - 30px) 50% / 18px no-repeat, #ccff00 !important;
+    box-shadow: 0 0 10px rgba(230, 255, 0, .45) !important;
+  }
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] .tab-content::before { content: "\00BB"; color: #102400; }
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] :is(.tab-label, .tab-close-button) { color: #102400 !important; }
 }
-:root[ooz-tabs="monitor"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] .tab-content::before { content: "\00BB"; color: #102400; }
-:root[ooz-tabs="monitor"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] :is(.tab-label, .tab-close-button) { color: #102400 !important; }
 
 /* ---------- Ribcage column: a bone ridge down the left, each tab a rib growing out of it ---------- */
-/* the goo necks let go: ribs don't stick to each other */
-:root[ooz-tabs="ribcage"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])::after { display: none !important; }
+@media (-moz-pref("mod.oozamp.tab_style", "ribcage")) {
+  /* the goo necks let go: ribs don't stick to each other */
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])::after { display: none !important; }
 
-/* the ridge: each tab draws its own stretch of it, so it runs unbroken down the list */
-:root[ooz-tabs="ribcage"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])::before {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 2px;
-  width: 26px;
-  z-index: 2;
-  pointer-events: none;
-  background: var(--ooz-ridge);
+  /* the ridge: each tab draws its own stretch of it, so it runs unbroken down the list */
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 2px;
+    width: 26px;
+    z-index: 2;
+    pointer-events: none;
+    background: var(--ooz-ridge);
+  }
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected]::before { background: var(--ooz-ridge-on); }
+
+  /* each tab is a rib growing out of the ridge */
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) .tab-background {
+    margin-inline-start: 13px !important;
+    margin-inline-end: var(--ooz-rib-short, 8px) !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: var(--ooz-pores), var(--ooz-bone) !important;
+    mask: var(--ooz-rib-mask);
+  }
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):hover .tab-background { background: var(--ooz-pores), var(--ooz-bone-hover) !important; }
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] .tab-background {
+    margin-inline-end: 0 !important;
+    background: var(--ooz-bone-on) !important;
+    box-shadow: none !important;
+  }
+  /* the glow sits on the stack, because the rib's own mask would cut it off */
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] .tab-stack { filter: drop-shadow(0 0 6px rgba(230, 255, 0, .55)); }
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):hover:not([selected]) .tab-stack { filter: drop-shadow(0 0 4px rgba(204, 255, 0, .35)); }
+
+  /* text sits on bone, so it goes dark */
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) .tab-content { padding-inline-start: 24px !important; }
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) :is(.tab-label, .tab-close-button) { color: var(--ooz-bone-ink) !important; }
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] .tab-label { font-weight: 600 !important; }
+  #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] :is(.tab-label, .tab-close-button) { color: #102400 !important; }
+
+  /* uneven rib lengths, so no two neighbours match */
+  .tabbrowser-tab:nth-child(7n+1) { --ooz-rib-short: 8px; }
+  .tabbrowser-tab:nth-child(7n+2) { --ooz-rib-short: 18px; }
+  .tabbrowser-tab:nth-child(7n+3) { --ooz-rib-short: 12px; }
+  .tabbrowser-tab:nth-child(7n+4) { --ooz-rib-short: 24px; }
+  .tabbrowser-tab:nth-child(7n+5) { --ooz-rib-short: 14px; }
+  .tabbrowser-tab:nth-child(7n+6) { --ooz-rib-short: 20px; }
+  .tabbrowser-tab:nth-child(7n+7) { --ooz-rib-short: 10px; }
 }
-:root[ooz-tabs="ribcage"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected]::before { background: var(--ooz-ridge-on); }
-
-/* each tab is a rib growing out of the ridge */
-:root[ooz-tabs="ribcage"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) .tab-background {
-  margin-inline-start: 13px !important;
-  margin-inline-end: var(--ooz-rib-short, 8px) !important;
-  border-radius: 0 !important;
-  outline: none !important;
-  box-shadow: none !important;
-  background: var(--ooz-pores), var(--ooz-bone) !important;
-  mask: var(--ooz-rib-mask);
-}
-:root[ooz-tabs="ribcage"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):hover .tab-background { background: var(--ooz-pores), var(--ooz-bone-hover) !important; }
-:root[ooz-tabs="ribcage"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] .tab-background {
-  margin-inline-end: 0 !important;
-  background: var(--ooz-bone-on) !important;
-  box-shadow: none !important;
-}
-/* the glow sits on the stack, because the rib's own mask would cut it off */
-:root[ooz-tabs="ribcage"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] .tab-stack { filter: drop-shadow(0 0 6px rgba(230, 255, 0, .55)); }
-:root[ooz-tabs="ribcage"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):hover:not([selected]) .tab-stack { filter: drop-shadow(0 0 4px rgba(204, 255, 0, .35)); }
-
-/* text sits on bone, so it goes dark */
-:root[ooz-tabs="ribcage"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) .tab-content { padding-inline-start: 24px !important; }
-:root[ooz-tabs="ribcage"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) :is(.tab-label, .tab-close-button) { color: var(--ooz-bone-ink) !important; }
-:root[ooz-tabs="ribcage"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] .tab-label { font-weight: 600 !important; }
-
-/* uneven rib lengths, so no two neighbours match */
-:root[ooz-tabs="ribcage"] .tabbrowser-tab:nth-child(7n+1) { --ooz-rib-short: 8px; }
-:root[ooz-tabs="ribcage"] .tabbrowser-tab:nth-child(7n+2) { --ooz-rib-short: 18px; }
-:root[ooz-tabs="ribcage"] .tabbrowser-tab:nth-child(7n+3) { --ooz-rib-short: 12px; }
-:root[ooz-tabs="ribcage"] .tabbrowser-tab:nth-child(7n+4) { --ooz-rib-short: 24px; }
-:root[ooz-tabs="ribcage"] .tabbrowser-tab:nth-child(7n+5) { --ooz-rib-short: 14px; }
-:root[ooz-tabs="ribcage"] .tabbrowser-tab:nth-child(7n+6) { --ooz-rib-short: 20px; }
-:root[ooz-tabs="ribcage"] .tabbrowser-tab:nth-child(7n+7) { --ooz-rib-short: 10px; }
 
 /* ==========================================================================
    Settings (Sine / Zen mod preferences): switch any piece off
