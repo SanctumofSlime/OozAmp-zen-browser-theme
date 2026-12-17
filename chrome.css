@@ -587,14 +587,14 @@ tooltip { background: var(--ooz-popup) !important; color: var(--ooz-text) !impor
 :root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] :is(.tab-label, .tab-close-button) { color: #102400 !important; }
 :root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])[selected] .tab-label { font-weight: 600 !important; }
 
-/* the lumpy edge: every row runs out at its own length and roundness */
-:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) .tabbrowser-tab:nth-child(7n+1) { --ooz-melt: 10px; --ooz-melt-r: 16px; }
-:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) .tabbrowser-tab:nth-child(7n+2) { --ooz-melt: 20px; --ooz-melt-r: 22px; }
-:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) .tabbrowser-tab:nth-child(7n+3) { --ooz-melt: 14px; --ooz-melt-r: 14px; }
-:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) .tabbrowser-tab:nth-child(7n+4) { --ooz-melt: 24px; --ooz-melt-r: 20px; }
-:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) .tabbrowser-tab:nth-child(7n+5) { --ooz-melt: 12px; --ooz-melt-r: 18px; }
-:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) .tabbrowser-tab:nth-child(7n+6) { --ooz-melt: 18px; --ooz-melt-r: 24px; }
-:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) .tabbrowser-tab:nth-child(7n+7) { --ooz-melt: 8px; --ooz-melt-r: 15px; }
+/* the lumpy edge: every row runs out at its own length and roundness (the #tabbrowser-tabs id lets these beat the 14px default above) */
+:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) #tabbrowser-tabs .tabbrowser-tab:not([zen-essential], [selected]):nth-child(7n+1) { --ooz-melt: 10px; --ooz-melt-r: 16px; }
+:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) #tabbrowser-tabs .tabbrowser-tab:not([zen-essential], [selected]):nth-child(7n+2) { --ooz-melt: 20px; --ooz-melt-r: 22px; }
+:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) #tabbrowser-tabs .tabbrowser-tab:not([zen-essential], [selected]):nth-child(7n+3) { --ooz-melt: 14px; --ooz-melt-r: 14px; }
+:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) #tabbrowser-tabs .tabbrowser-tab:not([zen-essential], [selected]):nth-child(7n+4) { --ooz-melt: 24px; --ooz-melt-r: 20px; }
+:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) #tabbrowser-tabs .tabbrowser-tab:not([zen-essential], [selected]):nth-child(7n+5) { --ooz-melt: 12px; --ooz-melt-r: 18px; }
+:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) #tabbrowser-tabs .tabbrowser-tab:not([zen-essential], [selected]):nth-child(7n+6) { --ooz-melt: 18px; --ooz-melt-r: 24px; }
+:root:is([ooz-tabs="melted"], :has(.sine-theme-strings[mod-oozamp-tab_style="melted"])) #tabbrowser-tabs .tabbrowser-tab:not([zen-essential], [selected]):nth-child(7n+7) { --ooz-melt: 8px; --ooz-melt-r: 15px; }
 
 /* ==========================================================================
    Settings (Sine / Zen mod preferences): switch any piece off
