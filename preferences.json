@@ -19,8 +19,8 @@
         "value": "monitor"
       },
       {
-        "label": "Ribcage column",
-        "value": "ribcage"
+        "label": "Melted column",
+        "value": "melted"
       }
     ]
   },
