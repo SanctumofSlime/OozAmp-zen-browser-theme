@@ -44,10 +44,12 @@
   });
   // ---------------------------------------------------------------- tab style
   // The "Tab style" setting is a dropdown, which CSS can't read, so mirror it onto
-  // the window: chrome.css draws the Vat monitor or the Ribcage column from it.
-  const TAB_STYLES = ["monitor", "ribcage"];
+  // the window: chrome.css draws the Vat monitor or the Melted column from it.
+  const TAB_STYLES = ["monitor", "melted"];
+  const RETIRED_TAB_STYLES = { ribcage: "melted" };   // the Ribcage column became the Melted column in 1.3.0
   function applyTabStyle() {
-    const v = String(pref("mod.oozamp.tab_style", "goo"));
+    let v = String(pref("mod.oozamp.tab_style", "goo"));
+    v = RETIRED_TAB_STYLES[v] || v;
     log("tab style:", v);
     if (TAB_STYLES.includes(v)) {
       document.documentElement.setAttribute("ooz-tabs", v);

@@ -33,7 +33,7 @@ The taffy drag is JavaScript, so this needs [Sine](https://github.com/CosmoCreep
 
 All in the mod's settings in Sine:
 
-- **Tab style:** Goo (the blobs stuck together, as before), **Vat monitor** (the tab list becomes a dark LCD screen with scanlines; each tab is a line of VT323 text, the active one lit chartreuse with the skull), or **Ribcage column** (a bone ridge runs down the left and each tab is a rib growing out of it, the active rib glowing). Works with or without the script.
+- **Tab style:** Goo (the blobs stuck together, as before), **Vat monitor** (the tab list becomes a dark LCD screen with scanlines; each tab is a line of VT323 text, the active one lit chartreuse with the skull), or **Melted column** (all the tabs pour into one slime column with a lumpy right edge, and the open tab bulges out of it in chartreuse). Works with or without the script. If you had picked Ribcage column before 1.3.0, the script shows the Melted column in its place.
 - **Unstick the tabs:** no goo between neighbouring tabs (Goo style only).
 - **Normal font in the address bar / for the workspace name.**
 - **Turn off the floating bubbles and skulls / the rare moments / the taffy stretch.**
